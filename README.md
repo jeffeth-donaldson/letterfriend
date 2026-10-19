@@ -1,87 +1,69 @@
-```
- _ _ _     _           _ _ _____             _           
-| | | |___| |_ ___ ___|_|_|     |_ _ ___ ___|_|_ _ _____ 
-| | | | -_| . |_ -|  _| | |  |  | | | .'|  _| | | |     |
-|_____|___|___|___|___|_|_|__  _|___|__,|_| |_|___|_|_|_|
-                             |__|                        
-```
+# Letter Friend
 
-[Production site](https://websciiquarium.vercel.app)
-
-WebsciiQuarium is an open-source web application that simulates an aquarium using ASCII art. Inspired by the classic "xscreensaver" aquariums and the original [asciiquarium](https://github.com/cmatsuoka/asciiquarium) program by [Kirk Baucom](https://robobunny.com/wp/?cat=11) (repository owned by Claudio Matsuoka), this project brings a nostalgic terminal experience to modern web browsers.
-
-
+Letter Friend is a browser-based learning game that helps children practice letters and three-letter words. It is inspired by classic letter-learning toys like Speak & Spell and focuses on a simple, playful interaction: type letters, validate the word, and hear it spoken back.
 
 ## Features
 
-- Interactive ASCII aquarium in your browser
-- Multiple fish and tank decorations
-- Customizable color schemes
-- Persistent color scheme selection (remembers your choice)
-- Responsive design
-- Installable PWA
+- Three-letter word gameplay using a custom on-screen keyboard
+- Built-in word list for valid answers
+- Instant success/error feedback when a guess is entered
+- Audio playback for the phrase "You spelled..." followed by the spoken word
+- Responsive layout for desktop and mobile screens
+- Installable as a lightweight PWA
 
-## Getting Started
+## How it works
+
+1. The player taps or types letters on the keyboard.
+2. Once a three-letter word is entered, the app checks it against the internal dictionary.
+3. If the word is valid, the app plays a success prompt and the word audio.
+4. If the word is not recognized, the app shows an error state and resets for the next guess.
+
+## Getting started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or newer recommended)
-- [npm](https://www.npmjs.com/) or [pnpm](https://pnpm.io/)
 
-### Installation
+- [Node.js](https://nodejs.org/) 18 or newer
+- [pnpm](https://pnpm.io/) (recommended) or npm
 
-Clone the repository:
-```sh
-git clone https://github.com/jeffeth-donaldson/websciiquarium.git
-cd websciiquarium
-```
-
-Install dependencies:
-```sh
-npm install
-```
-
-### Development
-
-Start the development server:
-```sh
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser to view the app.
-
-### Build for Production
+### Install dependencies
 
 ```sh
-npm run build
+git clone https://github.com/jeffeth-donaldson/letterfriend.git
+cd letterfriend
+pnpm install
 ```
 
-### Preview Production Build
+### Run locally
 
 ```sh
-npm run preview
+pnpm dev
 ```
 
-## Customization
+Then open http://localhost:5173 in your browser.
 
-- **Color Schemes:**
-  - Open the Color Settings menu (from the header) where you can:
-    - Choose from several built-in schemes (Default, Solarized, Monokai, Gruvbox, Dracula, etc.).
-    - Create new custom color schemes with a visual color picker for each terminal color (black, red, green, yellow, blue, magenta, cyan, white and their "bright" variants).
-    - Edit or delete your saved custom schemes.
-  - Custom schemes and your currently selected scheme are persisted in browser localStorage so your choices remain across visits.
-  - When you save a new scheme it becomes the active scheme immediately.
+### Production build
+
+```sh
+pnpm build
+```
+
+### Preview production build
+
+```sh
+pnpm preview
+```
+
+## Project stack
+
+- [SvelteKit](https://kit.svelte.dev/)
+- [Vite](https://vite.dev/)
+- TypeScript
+- Static audio assets for word pronunciation
 
 ## License
 
 This project is licensed under the MIT License.
 
-## Credits
-
-- [asciiquarium](https://github.com/cmatsuoka/asciiquarium) originally by [Kirk Baucom](https://robobunny.com/wp/?cat=11), repository by Claudio Matsuoka
-- [favicon.io](https://favicon.io) for favicon generator
-- SvelteKit, Vite, and the open-source community
-- [patorjk's ASCII art Generator](https://patorjk.com/software/taag/#p=display&f=Graffiti&t=Type+Something+&x=none&v=4&h=4&w=80&we=false) for ASCII text logo
-
 ---
 
-Enjoy your ASCII aquarium! 🐟
+A simple letter-learning game for kids, built to be easy to pick up and fun to play.
