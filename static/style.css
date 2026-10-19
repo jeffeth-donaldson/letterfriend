@@ -1,0 +1,15 @@
+html {
+    --link-color: #2563eb;         /* Bright, playful blue */
+    --visited-link-color: #1d4ed8; /* Slightly deeper blue */
+    --bg-0: #fefce8;               /* Warm, cheerful cream/light yellow background */
+    --bg-1: #ffffff;               /* Pure white for cards and keycaps */
+    --bg-2: #e0f2fe;               /* Soft sky blue for secondary highlights */
+    --font-color: #0f172a;         /* Deep charcoal/black for maximum readability */
+    --button-color: #3b82f6;       /* Vibrant primary blue for interactive elements */
+    --button-hover-color: #2563eb; /* Slightly richer blue on hover/press */
+    --success-color: #16a34a;      /* Bright, rewarding green */
+    --success-bg: #dcfce7;         /* Soft minty green tint for success states */
+    --error-color: #dc2626;        /* Clear, friendly red for retry states */
+    --error-bg: #fee2e2;           /* Soft pastel pink/red tint for error states */
+    --border-color: #000000;       /* Bold black for defined, easy-to-target shapes */
+}
