@@ -3,12 +3,14 @@
     import Header from "../components/header.svelte";
     import Keyboard from "../components/keyboard.svelte";
     import Textbox from "../components/textbox.svelte";
+    import EmojiRain from "../components/emojirain.svelte";
     import words from "../lib/3letters.json";
     
     let headerExpanded = $state(true);
 
     let text = $state("");
     let status = $state<'success' | 'error' | null>(null);
+    let activeEmoji = $state<string | null>(null);
     let isLocked = $state(false);
 
     interface wordData {
@@ -18,9 +20,9 @@
     }
     const sounds_dir = "/sounds/";
     let word_data: wordData[] = $state(words.map((word) => ({
-        word: word,
+        word: word.word,
         sound: null, // Placeholder for audio element
-        emoji: "" // Placeholder emoji for each word
+        emoji: word.emoji // Placeholder emoji for each word
     })));
 
     let you_spelled_audio: HTMLAudioElement;
@@ -44,10 +46,11 @@
         text += character;
         if (text.length == 3) {
             isLocked = true; // Lock input until processing is done
-            if (words.includes(text.toLocaleLowerCase())) {
+            if (words.some(w => w.word === text.toLocaleLowerCase())) {
                 // Handle valid word
                 status = 'success';
                 const wordEntry = word_data.find(entry => entry.word === text.toLocaleLowerCase());
+                activeEmoji = wordEntry ? wordEntry.emoji : null; // Set the active emoji for EmojiRain
                 
                 if (wordEntry && wordEntry.sound && wordEntry.sound.duration > 0) {
                     await new Promise(resolve => setTimeout(resolve, 300)); // Wait for 0.5 seconds before playing sound
@@ -70,6 +73,7 @@
             await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for 1 second
             status = null; // Reset status
             text = ""; // Reset text after checking
+            activeEmoji = null; // Reset active emoji
             isLocked = false; // Unlock input
         }
     }
@@ -89,6 +93,7 @@
         <Textbox text={text} status={status}/>
         <Header expanded={headerExpanded}/>
         <Keyboard onKeyPress={handleKeyPress} isLocked={isLocked}/>
+        <EmojiRain emoji={activeEmoji}/>
     </div>
 </div>
 <style>
