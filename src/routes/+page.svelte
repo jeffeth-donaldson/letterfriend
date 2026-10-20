@@ -103,8 +103,15 @@
         align-items: center;
         justify-content: space-around;
         height: 100vh;
-        background-color: var(--bg-0);
-        padding: 0px;
+
+        /* Fades from a rich blue/slate at the bottom to a warm soft cream at the top */
+        background-image: 
+            radial-gradient(rgba(245, 6, 6, 0.863) 2px, transparent 2px),
+            /* Layer 2: Vertical gradient background */
+            linear-gradient(to top, var(--bg--1) 0%, var(--bg-0) 40%, var(--bg-0) 90%, var(--bg-0-1) 100%);
+        
+            background-size: 24px 24px, 100% 100%; /* Dot grid size + gradient sizing */
+            padding: 0px;
     }
 
     button {

@@ -6,19 +6,14 @@
 
     export let expanded: boolean;
     export let appName: string = 'Letter Friend';
-    export let version: string = 'v0.0.0';
+    export let version: string = 'v0.1.0';
 
 
     let aboutVisible:Boolean = false;
-    let colorSettingsVisible = false;
     let installVisible = false;
 
     const showAbout = () => {
         aboutVisible = true;
-    };
-
-    const showColorSettings = () => {
-        colorSettingsVisible = true;
     };
 
     const showInstall = () => {
@@ -28,6 +23,7 @@
 
     const headerButtons: [string, Function|null|string][] = [
         ['Install', showInstall],
+        ['About', showAbout],
         ['Github', "https://github.com/jeffeth-donaldson/letterfriend"],
         ['Blog', "https://joshtech-blog.vercel.app"],
     ];

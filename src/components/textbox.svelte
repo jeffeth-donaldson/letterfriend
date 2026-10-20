@@ -27,6 +27,7 @@
         display: flex;
         align-items: center;     /* Centers vertically (Y-axis) */
         justify-content: center; /* Centers horizontally (X-axis) */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
     }
 
     /* Success styling & animation */
