@@ -1,6 +1,7 @@
 <script lang="ts">
     const pages: [string, string][] = [
-        ["Speller", "/speller"]
+        ["Speller", "/speller"],
+        ["Colors & Numbers", "/colors-numbers"]
     ]
 </script>
 
@@ -25,6 +26,7 @@
         border-radius: 15px;
         box-shadow: 1rem;
         padding: 1rem;
+        margin: 1rem;
     }
     .icon-grid a:hover {
         background-color: var(--button-hover-color);

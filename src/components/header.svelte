@@ -6,7 +6,7 @@
 
     export let expanded: boolean;
     export let appName: string = 'Letter Friend';
-    export let version: string = 'v0.1.0';
+    export let version: string = 'v0.2.0';
 
 
     let aboutVisible:Boolean = false;
