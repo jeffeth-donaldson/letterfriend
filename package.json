@@ -29,6 +29,6 @@
     "vite": "^7.0.4"
   },
   "dependencies": {
-    "fontawesome-free": "^1.0.4"
+    "@fortawesome/fontawesome-free": "^7.3.1"
   }
 }
