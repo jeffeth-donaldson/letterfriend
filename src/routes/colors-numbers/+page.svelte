@@ -113,6 +113,8 @@
     }
 
 </script>
+
+<div class="container">
 {#if selected_number === null}
     {#each numbers as num}
         <button class=key onclick={() => select_number(num)}>{num.count}</button>
@@ -126,28 +128,44 @@
         <button class=key aria-label={thing.label} onclick={() => select_thing(thing)}><i class={"fas "+thing.icon}></i></button>
     {/each} 
 {:else}
-    <button class=key onclick={() => reset()}>Go Again!</button>
+    <button class=restart onclick={() => reset()}>Go Again!</button>
 {/if}
+</div>
 
 
 
 <style>
-     .key {
-        width: 9vw;
-        height: 9vw;
-        font-size: clamp(1rem, 5vw, 10rem);
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+
+    .key {
+        width: 15vh;
+        height: 15vh;
+    }
+
+    .restart {
+        padding: 1rem;
+    }
+    button {
+        margin: 1rem;
+        font-size: clamp(1rem, 10vh, 20rem);
         font-family: 'Nerko One', 'Comic Sans MS', 'Comic Sans', sans-serif;
         border-radius: 1rem;
         background-color: var(--button-color);
         color: var(--font-color-negative);
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
-    .key:hover {
+    button:hover {
         background-color: var(--button-hover-color);
         color: var(--font-color-negative);
         box-shadow: none;
     }
-    .key.locked {
+    button .locked {
         background-color: var(--bg-2);
         color: var(--font-color);
         cursor: not-allowed;
