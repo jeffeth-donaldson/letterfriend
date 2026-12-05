@@ -121,7 +121,7 @@
     {/each}
 {:else if selected_color === null}
     {#each colors as color}
-        <button class=key aria-label={color.label} onclick={() => select_color(color)}><span class={"swatch "+ color.label}></span></button>
+        <button class=key aria-label={color.label} onclick={() => select_color(color)}><i class={"fas fa-square "+ color.label}></i></button>
     {/each}
 {:else if selected_thing === null}
     {#each things as thing}
@@ -151,7 +151,26 @@
     .restart {
         padding: 1rem;
     }
+
+    .red {
+        color: red;
+    }
+
+    .blue {
+        color: blue;
+    }
+
+    .yellow {
+        color: yellow;
+    }
+
+    .green {
+        color: green;
+    }
     button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         margin: 1rem;
         font-size: clamp(1rem, 10vh, 20rem);
         font-family: 'Nerko One', 'Comic Sans MS', 'Comic Sans', sans-serif;
