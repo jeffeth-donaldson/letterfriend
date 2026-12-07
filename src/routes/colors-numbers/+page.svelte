@@ -1,8 +1,12 @@
 <script lang="ts">
+  import { onMount } from "svelte";
+
+    const sounds_dir = "/sounds/colors-numbers";
     interface Color {
         label: string,
         color: string,
         clip: string
+        audio?: HTMLAudioElement
     }
     const colors: Color[] = [
         {
@@ -28,31 +32,34 @@
     ]
     interface Number {
         count: number,
-        clip: string
+        clip: string,
+        audio?: HTMLAudioElement
     }
     const numbers: Number[] = [
         {
             count: 1,
-            clip: "1"
+            clip: "one",
         },
         {
             count: 2,
-            clip: "2"
+            clip: "two"
         },
         {
             count: 3,
-            clip: "3"
+            clip: "three"
         },
         {
             count: 4,
-            clip: "4"
+            clip: "four"
         }
     ]
     interface Thing {
         label: string,
         clip: string,
         icon: string,
-        sfx: string
+        sfx: string,
+        audio?: HTMLAudioElement,
+        sfxAudio?: HTMLAudioElement
     }
     const things: Thing[] = [
         {
@@ -93,17 +100,36 @@
         }
     ]
 
+    onMount(() => {
+        // Preload audio for each word
+        colors.forEach((c) => {
+            c.audio = new Audio(`${sounds_dir}/${c.clip}.mp3`);
+            c.audio.preload = 'auto';
+        });
+        numbers.forEach((n) => {
+            n.audio = new Audio(`${sounds_dir}/${n.clip}.mp3`);
+            n.audio.preload = 'auto';
+        })
+        things.forEach((t) => {
+            t.audio = new Audio(`${sounds_dir}/${t.clip}.mp3`);
+            t.audio.preload = 'auto';
+        })
+    });
+
     let selected_number:Number|null = $state(null);
     const select_number = (num: Number) => {
         selected_number = num
+        num.audio?.play()
     }
     let selected_color:Color|null = $state(null);
     const select_color = (color: Color) => {
         selected_color = color
+        color.audio?.play()
     }
     let selected_thing:Thing|null = $state(null);
     const select_thing = (thing: Thing) => {
         selected_thing = thing
+        thing.audio?.play()
     }
 
     const reset = () => {
